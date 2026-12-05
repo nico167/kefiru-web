@@ -25,4 +25,17 @@ cámbiala mediante `ADMIN_EMAIL` y `ADMIN_PASSWORD` en el entorno de despliegue.
 La API escucha en el puerto `5000` por defecto. Rutas disponibles:
 `/api/health`, `/api/auth`, `/api/products` y `/api/orders`.
 
+## Frontend
+
+La aplicación React está en `client/`. Para ejecutarla en desarrollo:
+
+```sh
+cd client
+npm install
+npm run dev
+```
+
+La página de inicio presenta el proyecto, la fórmula piloto y sus compromisos
+de comunicación y conservación.
+
 EOF
