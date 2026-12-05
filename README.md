@@ -35,7 +35,8 @@ npm install
 npm run dev
 ```
 
-La página de inicio presenta el proyecto, la fórmula piloto y sus compromisos
-de comunicación y conservación.
+Incluye la página informativa, catálogo y carrito persistente en `localStorage`.
+Durante desarrollo, Vite reenvía las solicitudes `/api` al servidor local en el
+puerto `5000`.
 
 EOF

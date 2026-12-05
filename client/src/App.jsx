@@ -14,6 +14,9 @@ import {
   X,
 } from 'lucide-react'
 import { Link, Route, Routes } from 'react-router-dom'
+import { useCart } from './useCart'
+import CartPage from './pages/CartPage'
+import ShopPage from './pages/ShopPage'
 import './App.css'
 
 const formula = [
@@ -28,6 +31,7 @@ const formula = [
 function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
   const isAdmin = window.localStorage.getItem('kefiru-role') === 'admin'
+  const { itemCount } = useCart()
 
   const closeMenu = () => setMenuOpen(false)
 
@@ -56,12 +60,12 @@ function SiteHeader() {
 
         <div className="hidden items-center gap-3 md:flex">
           <Link
-            aria-label="Carrito de compras, 0 productos"
+            aria-label={`Carrito de compras, ${itemCount} productos`}
             className="cart-button"
             to="/carrito"
           >
             <ShoppingBasket aria-hidden="true" size={19} />
-            <span className="cart-badge">0</span>
+            <span className="cart-badge">{itemCount}</span>
           </Link>
           <Link className="button-login" to="/login">
             Iniciar sesión
@@ -84,7 +88,7 @@ function SiteHeader() {
           <Link onClick={closeMenu} to="/">Inicio</Link>
           <Link onClick={closeMenu} to="/tienda">Tienda</Link>
           {isAdmin && <Link onClick={closeMenu} to="/admin">Panel Admin</Link>}
-          <Link onClick={closeMenu} to="/carrito">Carrito (0)</Link>
+          <Link onClick={closeMenu} to="/carrito">Carrito ({itemCount})</Link>
           <Link className="mobile-login" onClick={closeMenu} to="/login">Iniciar sesión</Link>
         </nav>
       )}
@@ -340,16 +344,7 @@ function App() {
       <SiteHeader />
       <Routes>
         <Route element={<HomePage />} path="/" />
-        <Route
-          element={(
-            <ComingSoonPage
-              description="Estamos preparando una tienda para que pronto puedas explorar los sabores KÉFIRÚ."
-              icon={ShoppingBasket}
-              title="La tienda viene pronto"
-            />
-          )}
-          path="/tienda"
-        />
+        <Route element={<ShopPage />} path="/tienda" />
         <Route
           element={(
             <ComingSoonPage
@@ -360,16 +355,7 @@ function App() {
           )}
           path="/login"
         />
-        <Route
-          element={(
-            <ComingSoonPage
-              description="Tu carrito está vacío por ahora. La tienda KÉFIRÚ estará disponible muy pronto."
-              icon={ShoppingBasket}
-              title="Tu carrito"
-            />
-          )}
-          path="/carrito"
-        />
+        <Route element={<CartPage />} path="/carrito" />
         <Route
           element={(
             <ComingSoonPage

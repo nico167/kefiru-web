@@ -531,6 +531,116 @@
   gap: 12px;
 }
 
+.store-banner {
+  border-bottom: 1px solid rgb(46 125 50 / 10%);
+  background:
+    radial-gradient(ellipse at 86% 20%, rgb(255 152 0 / 12%), transparent 29%),
+    linear-gradient(115deg, #f3f5eb, #faf8f5 65%);
+}
+
+.store-cart-link {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgb(46 125 50 / 18%);
+  border-radius: 999px;
+  padding: 0 17px;
+  background: rgb(255 255 255 / 75%);
+  color: #174a2b;
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.store-cart-link:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.product-fruit {
+  position: relative;
+  z-index: 1;
+  font-size: 6rem;
+  filter: drop-shadow(0 13px 10px rgb(67 54 27 / 15%));
+  transform: rotate(-8deg);
+  transition: transform 200ms ease;
+}
+
+.product-visual:hover .product-fruit {
+  transform: rotate(0) scale(1.05);
+}
+
+.product-gummy {
+  position: absolute;
+  width: 43px;
+  height: 37px;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 40% 60% 48% 52% / 57% 40% 60% 43%;
+  background: linear-gradient(145deg, rgb(255 255 255 / 72%), rgb(255 152 0 / 64%));
+  box-shadow: inset -4px -5px 8px rgb(120 58 16 / 13%), inset 4px 4px 8px rgb(255 255 255 / 70%), 0 8px 12px rgb(92 66 27 / 12%);
+}
+
+.product-gummy-one {
+  top: 37%;
+  left: 23%;
+  transform: rotate(-22deg);
+}
+
+.product-gummy-two {
+  right: 22%;
+  bottom: 23%;
+  width: 35px;
+  height: 31px;
+  background: linear-gradient(145deg, rgb(255 255 255 / 72%), rgb(46 125 50 / 48%));
+  transform: rotate(24deg);
+}
+
+.quantity-control {
+  display: inline-flex;
+  min-height: 42px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  border: 1px solid #e4e8df;
+  border-radius: 999px;
+  padding: 3px;
+  background: #fff;
+}
+
+.quantity-control button {
+  display: grid;
+  width: 33px;
+  height: 33px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #2e7d32;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.quantity-control button:hover:not(:disabled) {
+  background: #edf4e9;
+}
+
+.quantity-control button:disabled {
+  color: #c7cdc7;
+  cursor: not-allowed;
+}
+
+.quantity-control > span {
+  min-width: 22px;
+  color: #263b2b;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: center;
+}
+
 .science-section {
   position: relative;
   overflow: hidden;
@@ -662,6 +772,10 @@
 
   .art-caption {
     font-size: 7px;
+  }
+
+  .product-visual {
+    height: 220px;
   }
 }
 
