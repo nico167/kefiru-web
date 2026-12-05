@@ -35,7 +35,8 @@ npm install
 npm run dev
 ```
 
-Incluye la página informativa, catálogo y carrito persistente en `localStorage`.
+Incluye la página informativa, catálogo, carrito persistente en `localStorage`,
+registro e inicio de sesión, y un checkout con pasarela de pago simulada.
 Durante desarrollo, Vite reenvía las solicitudes `/api` al servidor local en el
 puerto `5000`.
 

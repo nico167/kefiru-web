@@ -5,6 +5,7 @@ import {
   Check,
   FlaskConical,
   Leaf,
+  LogOut,
   Menu,
   PackageCheck,
   ShieldCheck,
@@ -13,10 +14,13 @@ import {
   Sparkles,
   X,
 } from 'lucide-react'
-import { Link, Route, Routes } from 'react-router-dom'
+import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import AuthPage from './pages/AuthPage'
 import { useCart } from './useCart'
 import CartPage from './pages/CartPage'
+import CheckoutPage from './pages/CheckoutPage'
 import ShopPage from './pages/ShopPage'
+import { useAuth } from './useAuth'
 import './App.css'
 
 const formula = [
@@ -30,7 +34,8 @@ const formula = [
 
 function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const isAdmin = window.localStorage.getItem('kefiru-role') === 'admin'
+  const { user, logout } = useAuth()
+  const isAdmin = user?.role === 'admin'
   const { itemCount } = useCart()
 
   const closeMenu = () => setMenuOpen(false)
@@ -67,9 +72,14 @@ function SiteHeader() {
             <ShoppingBasket aria-hidden="true" size={19} />
             <span className="cart-badge">{itemCount}</span>
           </Link>
-          <Link className="button-login" to="/login">
-            Iniciar sesión
-          </Link>
+          {user ? (
+            <>
+              <span className="max-w-32 truncate text-sm font-semibold text-forest-dark">{user.name}</span>
+              <button className="button-logout" onClick={logout} type="button"><LogOut size={16} /> Cerrar sesión</button>
+            </>
+          ) : (
+            <Link className="button-login" to="/login">Iniciar sesión</Link>
+          )}
         </div>
 
         <button
@@ -89,7 +99,14 @@ function SiteHeader() {
           <Link onClick={closeMenu} to="/tienda">Tienda</Link>
           {isAdmin && <Link onClick={closeMenu} to="/admin">Panel Admin</Link>}
           <Link onClick={closeMenu} to="/carrito">Carrito ({itemCount})</Link>
-          <Link className="mobile-login" onClick={closeMenu} to="/login">Iniciar sesión</Link>
+          {user ? (
+            <>
+              <span className="mobile-user-name">Hola, {user.name}</span>
+              <button className="mobile-logout" onClick={() => { logout(); closeMenu() }} type="button">Cerrar sesión</button>
+            </>
+          ) : (
+            <Link className="mobile-login" onClick={closeMenu} to="/login">Iniciar sesión</Link>
+          )}
         </nav>
       )}
     </header>
@@ -338,6 +355,15 @@ function SiteFooter() {
   )
 }
 
+function RequireAuth({ children }) {
+  const { user } = useAuth()
+  const location = useLocation()
+  if (!user) {
+    return <Navigate replace to={`/login?redirect=${encodeURIComponent(location.pathname)}`} />
+  }
+  return children
+}
+
 function App() {
   return (
     <div className="min-h-screen bg-cream text-ink">
@@ -346,16 +372,12 @@ function App() {
         <Route element={<HomePage />} path="/" />
         <Route element={<ShopPage />} path="/tienda" />
         <Route
-          element={(
-            <ComingSoonPage
-              description="Muy pronto podrás ingresar para guardar tus datos y continuar tu compra."
-              icon={Leaf}
-              title="Bienvenido a KÉFIRÚ"
-            />
-          )}
+          element={<AuthPage mode="login" />}
           path="/login"
         />
+        <Route element={<AuthPage mode="register" />} path="/registro" />
         <Route element={<CartPage />} path="/carrito" />
+        <Route element={<RequireAuth><CheckoutPage /></RequireAuth>} path="/checkout" />
         <Route
           element={(
             <ComingSoonPage

@@ -1,10 +1,12 @@
 import { ArrowLeft, Minus, Plus, ShoppingBasket, Trash2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useCart } from '../useCart'
+import { useAuth } from '../useAuth'
 import { formatCop } from '../lib/formatCurrency'
 
 export default function CartPage() {
   const { items, subtotal, updateQuantity, removeItem } = useCart()
+  const { user } = useAuth()
 
   return (
     <main className="min-h-[65vh] bg-cream">
@@ -82,7 +84,7 @@ export default function CartPage() {
                 <span>Subtotal</span><strong className="text-forest-dark">{formatCop(subtotal)}</strong>
               </div>
               <p className="mt-4 text-xs leading-5 text-stone-500">El costo de envío refrigerado se calculará en el siguiente paso.</p>
-              <Link className="button-primary mt-6 w-full" to="/login?redirect=/checkout">
+              <Link className="button-primary mt-6 w-full" to={user ? '/checkout' : '/login?redirect=/checkout'}>
                 Finalizar compra <ArrowLeft className="rotate-180" size={17} />
               </Link>
               <p className="mt-4 text-center text-[11px] leading-5 text-stone-400">Conserva las gomitas refrigeradas a 4 °C.</p>
