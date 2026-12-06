@@ -2,6 +2,40 @@
   font-family: Georgia, Cambria, "Times New Roman", serif;
 }
 
+.app-shell {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.site-content {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+.site-content > main {
+  flex: 1 0 auto;
+}
+
+.social-link {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgb(255 255 255 / 17%);
+  border-radius: 999px;
+  padding: 0 12px;
+  color: rgb(255 255 255 / 78%);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.social-link:hover {
+  background: rgb(255 255 255 / 9%);
+  color: #fff;
+}
+
 .nav-link {
   position: relative;
   color: #536057;

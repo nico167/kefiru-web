@@ -2,10 +2,12 @@ import { useState } from 'react'
 import {
   ArrowDown,
   ArrowRight,
+  Camera,
   Check,
   FlaskConical,
   Leaf,
   LogOut,
+  MessageCircle,
   Menu,
   PackageCheck,
   ShieldCheck,
@@ -342,15 +344,35 @@ function ComingSoonPage({ title, description, icon: Icon }) {
 function SiteFooter() {
   return (
     <footer className="bg-forest-dark text-white">
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-10">
+      <div className="mx-auto grid max-w-7xl gap-5 px-5 py-8 sm:grid-cols-2 sm:px-8 lg:grid-cols-[auto_1fr_auto_auto] lg:items-center lg:gap-8 lg:px-10">
         <Link aria-label="KÉFIRÚ, ir al inicio" className="font-display text-xl font-bold tracking-[-.05em]" to="/">
           KÉFIRÚ<span className="text-mango">.</span>
         </Link>
-        <p className="max-w-xl text-xs leading-5 text-white/60">
+        <p className="max-w-xl text-xs leading-5 text-white/60 sm:col-span-2 lg:col-span-1">
           Proyecto de la Escuela de Microbiología · Universidad de Antioquia.
           Información del producto en desarrollo.
         </p>
-        <a className="text-sm text-white/80 transition hover:text-white" href="#conservacion">Nuestro compromiso</a>
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            aria-label="Escríbenos por WhatsApp"
+            className="social-link"
+            href="https://wa.me/573117877443"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <MessageCircle aria-hidden="true" size={17} /> WhatsApp
+          </a>
+          <a
+            aria-label="Visita Instagram @nicolascarmonac_"
+            className="social-link"
+            href="https://www.instagram.com/nicolascarmonac_/"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <Camera aria-hidden="true" size={17} /> Instagram
+          </a>
+        </div>
+        <a className="text-sm text-white/80 transition hover:text-white" href="/#conservacion">Nuestro compromiso</a>
       </div>
     </footer>
   )
@@ -378,30 +400,32 @@ function RequireAdmin({ children }) {
 
 function App() {
   return (
-    <div className="min-h-screen bg-cream text-ink">
+    <div className="app-shell flex min-h-screen flex-col bg-cream text-ink">
       <SiteHeader />
-      <Routes>
-        <Route element={<HomePage />} path="/" />
-        <Route element={<ShopPage />} path="/tienda" />
-        <Route
-          element={<AuthPage mode="login" />}
-          path="/login"
-        />
-        <Route element={<AuthPage mode="register" />} path="/registro" />
-        <Route element={<CartPage />} path="/carrito" />
-        <Route element={<RequireAuth><CheckoutPage /></RequireAuth>} path="/checkout" />
-        <Route element={<RequireAdmin><AdminPage /></RequireAdmin>} path="/admin" />
-        <Route
-          element={(
-            <ComingSoonPage
-              description="No encontramos esta página, pero puedes volver a descubrir KÉFIRÚ."
-              icon={Leaf}
-              title="Esta página no existe"
-            />
-          )}
-          path="*"
-        />
-      </Routes>
+      <div className="site-content">
+        <Routes>
+          <Route element={<HomePage />} path="/" />
+          <Route element={<ShopPage />} path="/tienda" />
+          <Route
+            element={<AuthPage mode="login" />}
+            path="/login"
+          />
+          <Route element={<AuthPage mode="register" />} path="/registro" />
+          <Route element={<CartPage />} path="/carrito" />
+          <Route element={<RequireAuth><CheckoutPage /></RequireAuth>} path="/checkout" />
+          <Route element={<RequireAdmin><AdminPage /></RequireAdmin>} path="/admin" />
+          <Route
+            element={(
+              <ComingSoonPage
+                description="No encontramos esta página, pero puedes volver a descubrir KÉFIRÚ."
+                icon={Leaf}
+                title="Esta página no existe"
+              />
+            )}
+            path="*"
+          />
+        </Routes>
+      </div>
       <SiteFooter />
     </div>
   )
