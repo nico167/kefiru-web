@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import AuthPage from './pages/AuthPage'
+import AdminPage from './pages/AdminPage'
 import { useCart } from './useCart'
 import CartPage from './pages/CartPage'
 import CheckoutPage from './pages/CheckoutPage'
@@ -364,6 +365,17 @@ function RequireAuth({ children }) {
   return children
 }
 
+function RequireAdmin({ children }) {
+  const { user } = useAuth()
+  if (!user) {
+    return <Navigate replace to="/login" />
+  }
+  if (user.role !== 'admin') {
+    return <Navigate replace to="/" />
+  }
+  return children
+}
+
 function App() {
   return (
     <div className="min-h-screen bg-cream text-ink">
@@ -378,16 +390,7 @@ function App() {
         <Route element={<AuthPage mode="register" />} path="/registro" />
         <Route element={<CartPage />} path="/carrito" />
         <Route element={<RequireAuth><CheckoutPage /></RequireAuth>} path="/checkout" />
-        <Route
-          element={(
-            <ComingSoonPage
-              description="Inicia sesión con una cuenta administradora para gestionar el catálogo."
-              icon={ShieldCheck}
-              title="Panel de administración"
-            />
-          )}
-          path="/admin"
-        />
+        <Route element={<RequireAdmin><AdminPage /></RequireAdmin>} path="/admin" />
         <Route
           element={(
             <ComingSoonPage

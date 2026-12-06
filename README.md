@@ -37,6 +37,7 @@ npm run dev
 
 Incluye la página informativa, catálogo, carrito persistente en `localStorage`,
 registro e inicio de sesión, y un checkout con pasarela de pago simulada.
+El panel `/admin` está protegido por rol y permite administrar el catálogo.
 Durante desarrollo, Vite reenvía las solicitudes `/api` al servidor local en el
 puerto `5000`.
 
